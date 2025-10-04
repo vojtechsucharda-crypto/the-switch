@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>THE SWITCH – Amway System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background: radial-gradient(circle at top left,#0a0a0a,#111,#000);
+  color:#fff;font-family:'Montserrat',sans-serif;
+  height:100vh;display:flex;align-items:center;justify-content:center;
+  transition:background 1s ease;
+  overflow:hidden;text-align:center;
+}
+h1{font-size:3rem;letter-spacing:2px;margin-bottom:10px;}
+p{max-width:700px;margin:0 auto 30px;color:#ccc;line-height:1.7;}
+button{
+  background:transparent;color:#fff;border:1px solid #fff;
+  padding:12px 35px;font-size:1rem;cursor:pointer;letter-spacing:1px;
+  transition:.3s;border-radius:50px;
+}
+button:hover{background:#fff;color:#000;}
+.fade{animation:fadeIn 1s ease forwards;opacity:0;}
+@keyframes fadeIn{to{opacity:1;}}
+.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div id="slides"></div>
+
+<script>
+const slides=[
+  {title:"THE SWITCH",text:"Change the code. Build freedom.",button:"Enter",bg:"#000"},
+  {title:"💎 1. Co je Amway?",
+   text:"Amway je mezinárodní společnost s přímým prodejem, založená roku 1959 v USA. Od roku 1994 působí i v ČR. Nabízí doplňky stravy, kosmetiku a ekologické čističe.",
+   bg:"#060608"},
+  {title:"💰 2. Jak funguje odměňování?",
+   text:"Amway ti vrací část peněz zpět podle BV a PV hodnoty. 200 BV = 3 %, 600 BV = 6 %, 1200 BV = 9 %, 2400 BV = 12 %, 4000 BV = 15 %, 7000 BV = 18 %.",
+   bg:"#0b0f16"},
+  {title:"🚀 3. Úrovně a struktura",
+   text:"Cíl je 21 % úroveň (10 000+ BV/měsíc). Udržíš-li ji 6 měsíců, získáš Platina. Další tituly: Ruby, Sapphire, Emerald, Diamond a Founder's Crown.",
+   bg:"#10121a"},
+  {title:"🧴 4. Co Amway nabízí",
+   text:"Nutrilite® – doplňky stravy | Artistry® – kosmetika | Home Care – ekologické čističe | XS™ – energy nápoje bez cukru s BCAA a vitaminy.",
+   bg:"#14141c"},
+  {title:"💸 5. Jak se vrací peníze?",
+   text:"Bonusy se vyplácí každý měsíc přes Amway Online systém. Můžeš je dostat na účet nebo ve formě slev na další nákupy.",
+   bg:"#18141a"},
+  {title:"🎯 6. Výhody slev a cashbacku",
+   text:"Sleva cca 30 %, body i za nákupy známých, vyšší skupinový obrat = vyšší bonusy a cashback na všechno, co běžně používáš.",
+   bg:"#1a1418"},
+  {title:"🎓 7. Leadership Training Seminars",
+   text:"Motivační a vzdělávací víkendové akce (Brno, Ostrava, Bratislava, Tatry). Příklady: 2023 – Horal, Tatralandia; 2024 – Olomouc; 2025 – Praha.",
+   bg:"#14181a"},
+  {title:"✈️ 8. Cestování a odměny",
+   text:"Amway odměňuje partnery luxusními pobyty: 2022 – Řecko, Dubaj; 2023 – Mallorca, Sardinie; 2024 – Thajsko, Egypt; 2025 – Bali, Kapverdy.",
+   bg:"#101820"},
+  {title:"⚖️ 9. Výhody a nevýhody",
+   text:"✅ Nízké náklady, sleva a mentoring  | ❌ Potřeba disciplíny a času na budování skupiny.",
+   bg:"#0c1218"},
+  {title:"📊 10. Shrnutí",
+   text:"Odměny podle BV hodnoty, slevy až 30 %, online přehled výkonu, webináře, výjezdy a pasivní příjem.",
+   bg:"#080c12"},
+  {title:"🚪 Chceš se připojit?",
+   text:"Vstup do systému, který mění způsob, jak lidé podnikají.",
+   button:"Otevřít chat v Telegramu",link:"https://t.me/vojtech_sucharda",bg:"#000"}
+];
+let i=0;
+const container=document.getElementById("slides");
+
+function renderSlide(){
+  const s=slides[i];
+  document.body.style.background=s.bg;
+  container.innerHTML=`<div class="fade"><h1>${s.title}</h1><p>${s.text}</p>
+  ${s.link?`<button onclick="window.open('${s.link}','_blank')">${s.button}</button>`:
+  `<button onclick="nextSlide()">→ Další</button>`}</div>`;
+}
+function nextSlide(){
+  if(i<slides.length-1){i++;renderSlide();}
+}
+renderSlide();
+</script>
+
+</body>
+</html>
+
