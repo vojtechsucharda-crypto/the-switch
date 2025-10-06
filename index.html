@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>AI Trading Copilot — Interactive Deck</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Montserrat',sans-serif;color:#eaf2ff;
+    min-height:100svh;display:grid;place-items:center;
+    background: radial-gradient(1200px 800px at 10% -10%, #0b1220 0%, #06080f 60%, #020409 100%);
+    overflow:hidden; text-align:center;
+  }
+  .wrap{max-width:950px;padding:28px}
+  h1{font-size:clamp(28px,4.5vw,44px);letter-spacing:.5px;margin-bottom:10px}
+  p{font-size:clamp(15px,2.3vw,19px);line-height:1.75;color:#c9d6ff}
+  .muted{color:#98a6c7}
+  .badge{display:inline-block;margin:.2rem .35rem;padding:6px 12px;border:1px solid #2a3550;border-radius:999px;font-size:.9rem;color:#b9c7ef;background:rgba(27,39,73,.28);backdrop-filter:blur(3px)}
+  .btn{
+    display:inline-flex;gap:.6rem;align-items:center;justify-content:center;
+    margin-top:26px;padding:12px 26px;border-radius:999px;cursor:pointer;
+    border:1px solid #b6c6ff;background:linear-gradient(180deg,#dce7ff1a,#7aa1ff14);color:#e9f0ff;
+    transition:transform .15s ease, box-shadow .15s ease, background .3s ease; user-select:none
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px #0c16394d}
+  .btn.secondary{border:1px solid #2d3a60;background:#0c1324}
+  .grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .fx{
+    position:fixed;inset:-20% -20% auto auto;width:90vmax;height:90vmax;pointer-events:none;mix-blend:screen;opacity:.12;
+    background:radial-gradient(closest-side,#6ea8ff,transparent 60%),
+               radial-gradient(closest-side,#b68cff,transparent 60%),
+               radial-gradient(closest-side,#6ef7ff,transparent 60%);
+    filter:blur(40px);animation:float 14s ease-in-out infinite alternate;
+  }
+  @keyframes float{from{transform:translate(-6%,4%) rotate(0deg)}to{transform:translate(6%,-6%) rotate(8deg)}}
+  .counter{font-size:.95rem;letter-spacing:.4px;color:#7f94c8;margin-top:10px}
+  .nav{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#32406a;opacity:.6}
+  .dot.on{background:#a7c2ff;opacity:1;box-shadow:0 0 0 6px #a7c2ff1a}
+  .kbd{font-family:ui-monospace, SFMono-Regular,Menlo,monospace;border:1px solid #344061;border-radius:6px;padding:2px 7px;color:#a9b8df;background:#0d1426}
+</style>
+</head>
+<body>
+<div class="fx" aria-hidden="true"></div>
+<div class="wrap" id="view"></div>
+<script>
+const TG_LINK = "https://t.me/vojtech_sucharda";
+const slides = [
+  { title:"🧠 AI Trading Copilot",
+    text:"Tvůj osobní obchodní asistent, který nikdy nespí. Software, který čte grafy, přemýšlí logicky a vyhne se unáhleným rozhodnutím. Analyzuje trhy 24/5 a hledá ideální příležitosti podle přesné logiky.",
+    tags:["24/5 online","Realtime analýza","Lidsky srozumitelný výstup"], cta:"Pokračovat" },
+  { title:"🕔 Kdy & jak pracuje",
+    text:"Provoz 24/5 (Po–Pá). Aktivní obchodní okno 03:00–23:00 (Europe/Prague). Sleduje evropskou i americkou seanci — období nejvyšší likvidity a pohybu.",
+    bullets:["Každých 5 min načte nové svíčky","Vyhodnotí indikátory + AI skóre","Pošle alerty/reporty do Telegramu"], cta:"Další" },
+  { title:"💱 Trhy (8× oči na 8 párech)",
+    text:"Sledujeme majors + silné kříže. Každý pár běží samostatně, bez kompromisů.",
+    bullets:["EURUSD 🇪🇺/🇺🇸  •  GBPUSD 🇬🇧/🇺🇸  •  USDJPY 🇺🇸/🇯🇵","USDCHF 🇺🇸/🇨🇭  •  USDCAD 🇺🇸/🇨🇦","GBPJPY 🇬🇧/🇯🇵  •  AUDJPY 🇦🇺/🇯🇵  •  NZDUSD 🇳🇿/🇺🇸"], cta:"Další" },
+  { title:"📊 Jak přemýšlí",
+    text:"Kombinace technické analýzy a AI. Nevidí jen čísla — rozumí chování trhu.",
+    bullets:["RSI — překoupení/přeprodanost","ADX — síla trendu","EMA 50/200 — směr a kontext","ATR — volatilita = řízení rizika","S/R zóny — reakční úrovně ceny"],
+    foot:"AI z dat skládá skóre pravděpodobnosti, ne hádání.", cta:"Další" },
+  { title:"🧠 Dvojitý mozek: AI + Brain mód",
+    text:"Dva módy běží současně. AI dělá rozhodnutí; Brain se z výsledků učí.",
+    bullets:["1) AI + indikátory — 5min cyklus, realtime reakce, jasné setupy","2) Brain — dlouhodobé učení z výsledků, adaptace logiky"],
+    foot:"AI obchoduje → Brain se učí. Časem chytřejší systém.", cta:"Další" },
+  { title:"📨 Komunikace v Telegramu",
+    text:"Vše přehledně v chatu — signály, uzavření obchodů, stav systému.",
+    pre:`🔔 Signál:
+🔴 GBPJPY M5 — SHORT | 201.405
+🟥 Entry 201.403 | SL 201.547 | TP 201.238
+RRR 1:1.14 | AI 100 | 🧠 Brain 93.0
+
+✅ Uzavření:
+AUDJPY M5 LONG → WON
+Entry 98.855 | SL 98.768 | TP 98.957
+PnL +10.1 pips (~+6.71 USD)`,
+    tags:["5min reporty","/trades today","/performance","/alerts on"], cta:"Další" },
+  { title:"🧾 Co vše posílá",
+    text:"Alerty, průběžné reporty, souhrny a self-checky běhu.",
+    bullets:["Alerts (vstupy) • Market reporty každých 5 min","Souhrny obchodů • Winrate & statistiky dne","Health report: běh bota, zpoždění, chybovost","Příkazy: /report on • /alerts on M5 • /mark EURUSD win"], cta:"Další" },
+  { title:"📈 Vyhodnocování výkonu",
+    text:"Systém průběžně loguje a vyhodnocuje, co funguje — po párech i timeframech.",
+    bullets:["Počet obchodů, win/lose, pips PnL","Výkon podle páru a času","Dlouhodobé metriky pro Brain mód"], cta:"Další" },
+  { title:"💰 Co z toho máš",
+    text:"Žádné 10h denně u grafů. Jasné signály, výsledky v chatu, systém, který s časem chytří.",
+    bullets:["Srozumitelný vstup/SL/TP","Průběžné výsledky a logy","AI asistent, který myslí jako parťák"],
+    quote:"Je to jako mít v telefonu parťáka, který obchoduje, analyzuje a zároveň se učí.", cta:"Další" },
+  { title:"🚀 Cíl projektu",
+    text:"Obchodovat chytře, ne náhodně. Mít mozek (Brain), který se učí. Komunikovat lidsky. Vydělávat díky datům – ne pocitům.",
+    tags:["Data-driven","Adaptivní logika","Lidská srozumitelnost"], cta:"Pokračovat" },
+  { title:"📨 Připoj se / Zeptej se",
+    text:"Chceš vědět víc, vidět živé ukázky nebo výsledky? Napiš mi do Telegramu.",
+    final:true, ctaLink:TG_LINK, cta:"Otevřít chat v Telegramu" }
+];
+let i=0; const view=document.getElementById("view");
+const el=(h,c,t)=>{const n=document.createElement(h); if(c)n.className=c; if(t)n.textContent=t; return n;};
+function render(){
+  const s=slides[i]; view.innerHTML="";
+  const h1=el("h1",null,s.title); view.appendChild(h1);
+  if(s.text){ const p=el("p",null,s.text); view.appendChild(p); }
+  if(s.quote){ const q=el("p","muted","“"+s.quote+"”"); q.style.marginTop="10px"; view.appendChild(q); }
+  if(s.pre){ const pre=document.createElement("pre"); pre.textContent=s.pre; pre.style.margin="16px auto 0";
+    pre.style.padding="14px 16px"; pre.style.textAlign="left"; pre.style.background="#0d1426";
+    pre.style.border="1px solid #243258"; pre.style.borderRadius="12px"; pre.style.color="#cfe0ff";
+    pre.style.whiteSpace="pre-wrap"; pre.style.lineHeight="1.6"; view.appendChild(pre); }
+  if(s.bullets){ const sep=el("p","muted","—"); sep.style.margin="6px 0 2px"; view.appendChild(sep);
+    s.bullets.forEach(b=>{const li=el("p",null,"• "+b); li.style.marginTop="8px"; view.appendChild(li);}); }
+  if(s.tags){ const g=el("div","grid"); s.tags.forEach(t=>g.appendChild(el("span","badge",t))); view.appendChild(g); }
+  const ctr=el("div","counter",`Slide ${i+1}/${slides.length}`); view.appendChild(ctr);
+  const nav=el("div","nav"); slides.forEach((_,idx)=>{const d=el("div","dot"+(idx===i?" on":"")); nav.appendChild(d);}); view.appendChild(nav);
+  const btns=el("div",null);
+  if(s.final){ const open=el("button","btn",s.cta||"Otevřít chat"); open.onclick=()=>window.open(s.ctaLink||TG_LINK,"_blank"); btns.appendChild(open);
+    const back=el("button","btn secondary","← Zpět"); back.onclick=()=>{i=Math.max(0,i-1);render();}; btns.appendChild(back);
+  } else { const next=el("button","btn","→ Další"); next.onclick=()=>{i=Math.min(slides.length-1,i+1);render();}; btns.appendChild(next);
+    if(i>0){ const back=el("button","btn secondary","← Zpět"); back.onclick=()=>{i=Math.max(0,i-1);render();}; btns.appendChild(back); } }
+  view.appendChild(btns);
+}
+render();
+window.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"||e.key===" "){i=Math.min(slides.length-1,i+1);render();} if(e.key==="ArrowLeft"){i=Math.max(0,i-1);render();}});
+</script>
+</body>
+</html>
